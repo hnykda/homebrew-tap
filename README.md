@@ -110,36 +110,30 @@ and `brew audit` on every change to `Casks/`.
 ### Updating right after a release (optional)
 
 The daily run means a new release reaches Homebrew within a day. To make it
-immediate, the project's release workflow can notify this tap. That needs a
-token that can write to this repository, because a workflow's own
-`GITHUB_TOKEN` can't trigger workflows in another repository:
+immediate, the project's release workflow can start this tap's workflow. That
+needs a token, because a workflow's own `GITHUB_TOKEN` can't start workflows
+in another repository:
 
 1. Create a fine-grained personal access token with access to
-   `hnykda/homebrew-tap` only and the **Contents: read and write**
-   permission.
+   `hnykda/homebrew-tap` only and the **Actions: read and write** permission.
 2. Add it to the project repository as an Actions secret named
    `HOMEBREW_TAP_TOKEN`.
-3. Add a step that runs after the release is published, skipped when the
-   secret isn't set:
-
-   ```yaml
-   on:
-     release:
-       types: [published]
-
-   jobs:
-     homebrew:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Tell the Homebrew tap about the release
-           env:
-             GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-           if: env.GH_TOKEN != ''
-           run: gh api repos/hnykda/homebrew-tap/dispatches -f event_type=release-published
-   ```
+3. Add a workflow that runs on `release: published`, like
+   [wifi-heatmapper's](https://github.com/hnykda/wifi-heatmapper/blob/main/.github/workflows/homebrew.yml).
 
 It must run on `release: published`, not on the tag: releases start as
 drafts, and the update workflow ignores drafts.
+
+### If updates stop
+
+GitHub disables scheduled workflows after 60 days without a commit here, for
+example when there was no release for that long, or when every run failed.
+Check the last run's log first, then:
+
+```sh
+gh workflow enable update.yml -R hnykda/homebrew-tap
+gh workflow run update.yml -R hnykda/homebrew-tap
+```
 
 ## Adding another cask
 

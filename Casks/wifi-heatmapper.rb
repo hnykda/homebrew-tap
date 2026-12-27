@@ -8,8 +8,7 @@ cask "wifi-heatmapper" do
   sha256 arm:   "e9c219a8590d4332a2cad8e55277fbcc54d884c86154ff993ca44be33f5d12c6",
          intel: "a4443ebe70592ba91df49edc9c005e8a0fb5e2905b0665d5d9032ac83330aa84"
 
-  url "https://github.com/hnykda/wifi-heatmapper/releases/download/v#{version}/WiFi.Heatmapper_#{version}_#{arch}.dmg",
-      verified: "github.com/hnykda/wifi-heatmapper/"
+  url "https://github.com/hnykda/wifi-heatmapper/releases/download/v#{version}/WiFi.Heatmapper_#{version}_#{arch}.dmg"
   name "WiFi Heatmapper"
   desc "Measure Wi-Fi signal and throughput and draw heat maps on a floor plan"
   homepage "https://github.com/hnykda/wifi-heatmapper"
@@ -20,7 +19,7 @@ cask "wifi-heatmapper" do
   end
 
   depends_on formula: "iperf3"
-  depends_on :macos
+  depends_on macos: :ventura
 
   app "WiFi Heatmapper.app"
 
