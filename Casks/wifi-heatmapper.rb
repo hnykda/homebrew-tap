@@ -4,9 +4,9 @@ cask "wifi-heatmapper" do
   # version and sha256 are rewritten by .github/workflows/update.yml from the
   # latest published release. Checksums of all zeros (ending in 0 or 1) are
   # placeholders: there is no release yet.
-  version "1.0.1"
-  sha256 arm:   "f958f8a5501174612b369a4cc220a042ae46220fcefb2807028abbf158cf9196",
-         intel: "ef61478439d21a1770ecab17486168405bd74a0205634e453b406f43e5a88104"
+  version "1.0.2"
+  sha256 arm:   "74e82a2709836bd37e800849cc15221bf6f82181fe7162449a662f29ea735bdc",
+         intel: "d62aca72322da4c3081b9871d0d872de11b1a4f211c3b0ea8ddacc272460633d"
 
   url "https://github.com/hnykda/wifi-heatmapper/releases/download/v#{version}/WiFi.Heatmapper_#{version}_#{arch}.dmg"
   name "WiFi Heatmapper"
